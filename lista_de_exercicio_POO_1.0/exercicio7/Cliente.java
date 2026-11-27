@@ -41,29 +41,30 @@ public class Cliente {
     }
 
     public static void main(String[] args) {
-        Categoria informatica = new Categoria("Informática", "Computadores e periféricos");
-        Categoria livros = new Categoria("Livros", "Livros técnicos e didáticos");
+        Categoria informatica = new Categoria("Informatica", "Computadores e perifericos");
+        Categoria livros = new Categoria("Livros", "Livros de literatura brasileira");
+        Categoria jogos = new Categoria("Jogos", "Jogos de tabuleiro");
 
-        Produto teclado = new Produto("Teclado mecânico", 250.00, informatica);
-        Produto mouse = new Produto("Mouse sem fio", 90.00, informatica);
-        Produto livroJava = new Produto("Livro de Java", 120.00, livros);
+        Produto dixit = new Produto("Jogo DixIt", 150.00, jogos);
+        Produto mouse = new Produto("Mouse sem fio", 80.00, informatica);
+        Produto capitaes = new Produto("Capitaes da areia", 30.00, livros);
 
-        Pedido pedido1 = new Pedido(1, "27/11/2026");
-        pedido1.adicionarProduto(teclado);
+        Pedido pedido1 = new Pedido(1, "25/11/2026");
+        pedido1.adicionarProduto(dixit);
         pedido1.adicionarProduto(mouse);
 
-        Pedido pedido2 = new Pedido(2, "28/11/2026");
-        pedido2.adicionarProduto(livroJava);
+        Pedido pedido2 = new Pedido(2, "26/11/2026");
+        pedido2.adicionarProduto(capitaes);
 
-        Cliente cliente = new Cliente("Maria Oliveira", "123.456.789-00");
+        Cliente cliente = new Cliente("Samuel Pereira", "458.156.769-00");
         cliente.adicionarPedido(pedido1);
         cliente.adicionarPedido(pedido2);
 
         System.out.println("Cliente: " + cliente.getNome() + " (CPF: " + cliente.getCpf() + ")");
 
-        for (Pedido p : cliente.getPedidos()) {
-            System.out.println("Pedido nº " + p.getNumero() + " - Data: " + p.getData());
-            for (Produto prod : p.getProdutos()) {
+        for (Pedido solicitacao : cliente.getPedidos()) {
+            System.out.println("Pedido numero " + solicitacao.getNumero() + " - Data: " + solicitacao.getData());
+            for (Produto prod : solicitacao.getProdutos()) {
                 System.out.println("  - " + prod.getNome()
                         + " (R$ " + prod.getPreco() + ")"
                         + " - Categoria: " + prod.getCategoria().getNome());
